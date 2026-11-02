@@ -54,8 +54,8 @@ t_light	*ft_fill_l_struct(char *line)
 	light->origin = ft_point_creator(ft_atod(infos[0]),
 			ft_atod(infos[1]), ft_atod(infos[2]));
 	light->ratio = ft_atod(infos[3]);
-	light->color = ft_color_creator(ft_atod(infos[4]),
-			ft_atod(infos[5]), ft_atod(infos[6]));
+	light->color = ft_color_creator(ft_atod(infos[4]) / 255,
+			ft_atod(infos[5]) / 255, ft_atod(infos[6]) / 255);
 	ft_free_array(infos);
 	if (!light->origin || !light->color)
 		return (ft_lights_list_clear(&light), NULL);
@@ -79,8 +79,8 @@ t_sphere	*ft_fill_sp_struct(char *line)
 	sphere->center = ft_point_creator(ft_atod(infos[0]),
 			ft_atod(infos[1]), ft_atod(infos[2]));
 	sphere->diameter = ft_atod(infos[3]);
-	sphere->color = ft_color_creator(ft_atod(infos[4]),
-			ft_atod(infos[5]), ft_atod(infos[6]));
+	sphere->color = ft_color_creator(ft_atod(infos[4]) / 255,
+			ft_atod(infos[5]) / 255, ft_atod(infos[6]) / 255);
 	ft_free_array(infos);
 	if (!sphere->center || !sphere->color)
 		return (ft_spheres_list_clear(&sphere), NULL);
@@ -105,8 +105,8 @@ t_plane	*ft_fill_pl_struct(char *line)
 			ft_atod(infos[1]), ft_atod(infos[2]));
 	plane->normal = ft_vector_creator(ft_atod(infos[3]),
 			ft_atod(infos[4]), ft_atod(infos[5]));
-	plane->color = ft_color_creator(ft_atod(infos[6]),
-			ft_atod(infos[7]), ft_atod(infos[8]));
+	plane->color = ft_color_creator(ft_atod(infos[6]) / 255,
+			ft_atod(infos[7]) / 255, ft_atod(infos[8]) / 255);
 	ft_free_array(infos);
 	if (!plane->point || !plane->normal || !plane->color)
 		return (ft_planes_list_clear(&plane), NULL);
@@ -133,8 +133,8 @@ t_cylinder	*ft_fill_cy_struct(char *line)
 			ft_atod(infos[4]), ft_atod(infos[5]));
 	cylinder->diameter = ft_atod(infos[6]);
 	cylinder->height = ft_atod(infos[7]);
-	cylinder->color = ft_color_creator(ft_atod(infos[8]),
-			ft_atod(infos[9]), ft_atod(infos[10]));
+	cylinder->color = ft_color_creator(ft_atod(infos[8]) / 255,
+			ft_atod(infos[9]) / 255, ft_atod(infos[10]) / 255);
 	ft_free_array(infos);
 	if (!cylinder->center || !cylinder->axis || !cylinder->color)
 		return (ft_cylinders_list_clear(&cylinder), NULL);

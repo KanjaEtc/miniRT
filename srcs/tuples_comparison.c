@@ -23,7 +23,7 @@ int	ft_vectors_equality(t_tuple *v1, t_tuple *v2)
 {
 	double	epsilon;
 
-	if (!v1 || !v2 || !ft_is_a_vector(v1) || ft_is_a_vector(v2))
+	if (!v1 || !v2 || !ft_is_a_vector(v1) || !ft_is_a_vector(v2))
 		return (0);
 	epsilon = 10e-5;
 	return (ft_abs(v1->x - v2->x) <= epsilon

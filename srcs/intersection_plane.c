@@ -12,6 +12,29 @@
 
 #include "../include/header.h"
 
+t_intersection	*ft_init_intersection_pl(t_tuple *point, t_plane *plane)
+{
+	t_intersection	*intersection;
+
+	intersection = malloc(sizeof(t_intersection));
+	if (!intersection)
+		return (NULL);
+	intersection->object = malloc(sizeof(t_object));
+	if (!intersection->object)
+		return (free(intersection), NULL);
+	intersection->object->axis = NULL;
+	intersection->object->bottom_cap = 0;
+	intersection->object->upper_cap = 0;
+	intersection->object->color = plane->color;
+	intersection->object->coordinates = plane->point;
+	intersection->object->identifier = "pl";
+	intersection->object->radius = 0;
+	intersection->object->normal = plane->normal;
+	intersection->color = NULL;
+	intersection->coordinates = point;
+	return (intersection);
+}
+
 	// 	Pour trouver le point d'intersection P(t) :
 
 	// 					t = (Q - O).N / D.N
@@ -35,13 +58,12 @@ t_tuple	*ft_find_point_coordinates(t_ray *ray, double distance)
 t_intersection	*ft_check_plane_intersection(t_world *world, t_ray *ray,
 	t_plane *plane)
 {
-	t_intersection	*intersection;
 	t_tuple	*point;
 	t_tuple	*plane_random_vector;
 	double	scalar;
 	double	distance;
 
-	scalar = ft_dot_product(ray->direction, plane->next);
+	scalar = ft_dot_product(ray->direction, plane->normal);
 	if (!scalar)
 		return (NULL);
 	plane_random_vector = ft_tuples_subtraction(plane->point, ray->origin);
@@ -49,19 +71,19 @@ t_intersection	*ft_check_plane_intersection(t_world *world, t_ray *ray,
 	free(plane_random_vector);
 	if (distance < 0)
 		return (NULL);
-	if (distance == 0) //epsilon
-		return (ft_handle_null_distance());
+	if (distance == 0)
+		return (NULL);
 	point = ft_find_point_coordinates(ray, distance);
-	intersection = ft_from_point_to_intersection(ray, point);
-	return (intersection);
+	return (ft_add_dist(world, ft_init_intersection_pl(point, plane),
+			distance));
 }
 
 t_intersection	*ft_ray_planes_intersection(t_world *world, t_ray *ray)
 {
 	t_intersection	*intersection;
 	t_intersection	*tmp_intersection;
-	t_plane	*tmp_plane;
-	double	min_distance;
+	t_plane			*tmp_plane;
+	double			min_distance;
 
 	intersection = NULL;
 	min_distance = -1;
@@ -69,11 +91,13 @@ t_intersection	*ft_ray_planes_intersection(t_world *world, t_ray *ray)
 	while (tmp_plane)
 	{
 		tmp_intersection = ft_check_plane_intersection(world, ray, tmp_plane);
-		if (tmp_intersection && tmp_intersection->distance_to_camera < min_distance)
+		if (tmp_intersection && (min_distance == -1
+				|| tmp_intersection->distance_to_camera < min_distance))
 		{
 			min_distance = tmp_intersection->distance_to_camera;
 			ft_free_intersection(intersection);
-			intersection = tmp_intersection;
+			intersection = ft_init_intersection_pl(
+					tmp_intersection->coordinates, tmp_plane);
 		}
 		free(tmp_intersection);
 		tmp_plane = tmp_plane->next;

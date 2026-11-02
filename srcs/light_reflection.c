@@ -33,6 +33,6 @@ t_tuple	*ft_reflect(t_tuple *v_in, t_tuple *v_normal)
 // 	t_tuple *v_in = ft_vector_creator(1, -1, 0);
 // 	t_tuple *v_normal = ft_vector_creator(0, 1, 0);
 // 	t_tuple *reflect_v = ft_reflect(v_in, v_normal);
-// 	printf("reflect : x=%f y=%f z=%f w=%f", reflect_v->z,
-//	reflect_v->y, reflect_v->z, reflect_v->w);
+// 	printf("reflect : x=%f y=%f z=%f w=%f", reflect_v->x,
+// 	reflect_v->y, reflect_v->z, reflect_v->w);
 // }

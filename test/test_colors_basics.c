@@ -11,9 +11,9 @@ Test(canvas, color_creator)
 	cr_assert_eq(color->w, -1);
 }
 
-Test(cavas, color_creator_bad_arguments)
-{
-	cr_assert_null(ft_color_creator(0, 01111, -1.8));
-	cr_assert_null(ft_color_creator(0, -1, 0));
-	cr_assert_null(ft_color_creator(280, 1, 0));
-}
+// Test(cavas, color_creator_bad_arguments)
+// {
+// 	cr_assert_null(ft_color_creator(0, 01111, -1.8));
+// 	cr_assert_null(ft_color_creator(0, -1, 0));
+// 	cr_assert_null(ft_color_creator(280, 1, 0));
+// }

@@ -14,9 +14,16 @@
 
 void	*ft_free_intersection(t_intersection *intersection)
 {
-	if (intersection)
-		return (free(intersection->coordinates),
-			free(intersection->color), free(intersection), NULL);
+	if (!intersection)
+		return (NULL);
+	free(intersection->coordinates);
+	free(intersection->color);
+	if (!intersection->object)
+		return (free(intersection), NULL);
+	if (ft_strncmp(intersection->object->identifier, "pl",
+			ft_strlen(intersection->object->identifier)))
+		free(intersection->object->normal);
+	free(intersection);
 	return (NULL);
 }
 

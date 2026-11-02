@@ -3,6 +3,25 @@
 
 /* =============================== 2x2 MATRIX DETERMINANT ============================== */
 
+// static void test_fill_matrix(t_matrix *m, int n, double d)
+// {
+// 	int i, j = -1;
+// 	int sum = d;
+
+// 	if (!m || !m->mtx)
+// 		return ;
+// 	while (++i < n)
+// 	{
+// 		while (++j < n)
+// 		{
+// 			m->mtx[i][j] = sum;
+// 			sum += 0.5;
+// 		}
+// 	}
+// }
+
+void test_fill_matrix(t_matrix *matrix, double start);
+
 Test(matrix, matrix2_determinant)
 {
 	t_matrix *m1 = ft_matrix_creator(2);

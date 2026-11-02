@@ -11,14 +11,17 @@ CRITERION_INC = -I /home/adbarth/Criterion/include
 CRITERION_LIB = -L /home/adbarth/Criterion/build/src -lcriterion
 
 LIBFT_DIR = libft
-
-
 SRCS = srcs/colors_basics.c \
+		srcs/colors_operations.c \
 	   srcs/canvas_and_colors.c \
 	   srcs/canvas_creation.c \
 	   srcs/canvas_pixel_to_point.c \
 	   srcs/canvas_pixel_to_point2.c \
 	   srcs/display.c \
+	   srcs/intersection.c \
+	   srcs/intersection_cylinder.c \
+	   srcs/intersection_sphere.c \
+	   srcs/intersection_plane.c \
 	   srcs/light_color_at_point.c \
 	   srcs/light_objects_normal_cy.c \
 	   srcs/light_phong_model.c \
@@ -35,6 +38,7 @@ SRCS = srcs/colors_basics.c \
 	   srcs/parsing_init_struct.c \
 	   srcs/parsing_init_list.c \
 	   srcs/parsing_fill_world.c \
+	   srcs/ray_sphere_intersection.c \
 	   srcs/transformations.c \
 	   srcs/tuples_creation.c \
 	   srcs/tuples_utils.c \
@@ -53,6 +57,7 @@ OBJS = $(patsubst srcs/%.c,object/%.o,$(SRCS))
 
 
 TEST_SRCS = test/test_canvas_and_pixels.c \
+			test/test_intersection.c \
 			test/test_light_color_at_point.c \
 			test/test_light_objects_normal_cy.c \
 			test/test_light_phong_model.c \

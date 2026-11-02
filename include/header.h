@@ -176,7 +176,7 @@ t_cylinder		*ft_init_cylinders(void);
 /* canvas_and_colors.c */
 t_tuple			*ft_get_pixel_color(t_canvas *canvas, int w, int h);
 void			ft_write_pixel_color(t_canvas *canvas, int w, int h,
-				t_tuple *color);
+					t_tuple *color);
 
 /* canvas_creation.c */
 t_canvas		*ft_canvas_creator(int width, int height);
@@ -184,21 +184,25 @@ t_tuple			**ft_pixel_grid_allocator(int width, int height);
 
 /* canvas_pixel_to_point.c */
 t_tuple			*ft_from_pixel_to_point(t_world *world, t_canvas *canvas,
-				t_tuple *pixel);
+					t_tuple *pixel);
 
 /* canvas_pixel_to_point2.c */
 t_tuple			*ft_compute_point_first_part(t_tuple *right, t_tuple *up,
-				double x, double y);
-t_tuple			*ft_compute_point_second_part(t_world *world, t_tuple *first_part);
+					double x, double y);
+t_tuple			*ft_compute_point_second_part(t_world *world,
+					t_tuple *first_part);
 
 /* =============================== COLORS ============================== */
 
 /* colors_basics.c */
+bool			ft_colors_equality(t_tuple *c1, t_tuple *c2);
+bool			ft_is_a_color(t_tuple *color);
+t_tuple			*ft_color_creator(double x, double y, double z);
+
+/* colors_operations.c */
 t_tuple			*ft_colors_multiplication(t_tuple *c1, t_tuple *c2);
 t_tuple			*ft_color_by_ratio_multiplication(t_tuple *color, double ratio);
 t_tuple			*ft_colors_addition(t_tuple *c1, t_tuple *c2);
-bool			ft_is_a_color(t_tuple *color);
-t_tuple			*ft_color_creator(double x, double y, double z);
 
 /* =============================== DISPLAY ETC ============================== */
 
@@ -207,29 +211,40 @@ void			ft_display_matrix(t_matrix *matrix);
 void			ft_display_world(t_world *world);
 void			ft_display_tuple(t_tuple *t);
 void			test_fill_matrix(t_matrix *matrix, double start);
-// void		ft_display_map(t_map *map);
 
-/* =============================== INTERSECTION ============================== */
+/* =============================== INTERSECTION ============================= */
 
 /* intersection.c */
 t_intersection	*ft_intersection(t_world *world, t_ray *ray);
+t_intersection	*ft_closest_intersection(t_intersection *i1, t_intersection *i2,
+					t_intersection *i3);
+t_intersection	*ft_add_dist(t_world *world,
+					t_intersection *intersection, double distance);
 
+/* intersection_plane.c */
 t_intersection	*ft_ray_planes_intersection(t_world *world, t_ray *ray);
 t_intersection	*ft_check_plane_intersection(t_world *world, t_ray *ray,
-	t_plane *plane);
+					t_plane *plane);
 t_tuple			*ft_find_point_coordinates(t_ray *ray, double distance);
+
+/* intersection_cylinder.c */
+t_intersection	*ft_ray_cylinders_intersection(t_world *world, t_ray *ray);
+
+/* intersection_sphere.c */
+t_intersection	*ft_ray_spheres_intersection(t_world *world, t_ray *ray);
 
 /* =============================== LIGHT ============================== */
 
 /* light_color_at_point.c */
-t_tuple			*ft_color_at_a_point(t_world *world, t_intersection *intersection);
+t_tuple			*ft_color_at_a_point(t_world *world,
+					t_intersection *intersection);
 
 /* light_objects_normal_cy.c */
 t_tuple			*ft_object_intersection_normal(t_intersection *intersection);
 
 /* light_normal_sphere.c */
-t_tuple			*ft_normal_at_sphere_point(t_sphere *sphere, t_matrix *transform,
-					t_tuple *world_point);
+t_tuple			*ft_normal_at_sphere_point(t_sphere *sphere,
+					t_matrix *transform, t_tuple *world_point);
 t_tuple			*ft_sphere_intersection_normal(t_intersection *intersection);
 
 /* light_phong_model.c */
@@ -294,7 +309,8 @@ double			ft_abs(double n);
 t_tuple			*ft_tuples_addition(t_tuple *t1, t_tuple *t2);
 t_tuple			*ft_tuples_subtraction(t_tuple *t1, t_tuple *t2);
 t_tuple			*ft_tuple_opposite(t_tuple *t);
-t_tuple			*ft_vector_by_scalar_multiplication(t_tuple *vector, double scalar);
+t_tuple			*ft_vector_by_scalar_multiplication(t_tuple *vector,
+					double scalar);
 t_tuple			*ft_vector_by_scalar_division(t_tuple *vector, double scalar);
 
 /* tuples_complex_operations */
@@ -305,7 +321,7 @@ double			ft_dot_product(t_tuple *v1, t_tuple *v2);
 t_tuple			*ft_cross_product(t_tuple *v1, t_tuple *v2);
 
 /* tuples_utils.c */
-int			ft_is_a_normalized_vector(t_tuple *vector);
+int				ft_is_a_normalized_vector(t_tuple *vector);
 
 /* =============================== UTILS ============================== */
 
@@ -322,9 +338,10 @@ void			ft_planes_list_clear(t_plane **planes);
 void			ft_cylinders_list_clear(t_cylinder **cylinders);
 
 /* utils_free.c */
-void			*ft_free_tuple_array(t_tuple **array, int index);
 void			*ft_free_double_array(double **array, int index);
+void			*ft_free_intersection(t_intersection *intersection);
 void			*ft_free_matrix(t_matrix *m);
+void			*ft_free_tuple_array(t_tuple **array, int index);
 
 /* utils_free_struct.c */
 void			*ft_free_world(t_world *world);
