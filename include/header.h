@@ -14,6 +14,7 @@
 # define HEADER_H
 
 # include "../libft/libft.h"
+# include "mlx-linux/mlx.h"
 # include <stdlib.h>
 # include <math.h>
 # include <stdio.h>
@@ -133,6 +134,13 @@ typedef struct s_ray
 	t_tuple	*origin;
 	t_tuple	*direction;
 }	t_ray;
+
+typedef struct s_raytracer
+{
+	void	*mlx;
+	void	*window;
+	t_world	*world;
+}	t_raytracer;
 
 /* =============================== PARSER ============================== */
 
@@ -353,5 +361,9 @@ int				ft_array_length(char **array);
 
 /* utils_clean_gnl.c */
 void			ft_clean_gnl(int fd);
+
+/*-----WINDOW-----*/
+int				open_window(t_raytracer *raytracer);
+int				close_window(t_raytracer *raytracer);
 
 #endif

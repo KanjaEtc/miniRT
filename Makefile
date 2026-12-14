@@ -4,11 +4,13 @@ NAME = miniRT
 TEST_NAME = miniRT_test
 
 CFLAGS = -Wall -Wextra -Werror
-CPPFLAGS = -I include
-LDLIBS = -lm
+MLX_DIR = include/mlx-linux
+MINILIBX = -I/usr/include -I$(MLX_DIR) -O3
+MLX_LIBS = -L$(MLX_DIR) -lmlx -lXext -lX11
+LDLIBS = $(MLX_LIBS) -lm
 
-CRITERION_INC = -I /home/adbarth/Criterion/include
-CRITERION_LIB = -L /home/adbarth/Criterion/build/src -lcriterion
+CRITERION_CFLAGS ?=
+CRITERION_LIBS ?= -lcriterion
 
 LIBFT_DIR = libft
 SRCS = srcs/colors_basics.c \
@@ -31,6 +33,7 @@ SRCS = srcs/colors_basics.c \
 	   srcs/matrix_operations.c \
 	   srcs/matrix_determinant.c \
 	   srcs/matrix_inversion.c \
+	   srcs/mlx_window.c \
 	   srcs/parsing.c \
 	   srcs/parsing_check_identifiers.c \
 	   srcs/parsing_create_world.c \
@@ -75,6 +78,7 @@ TEST_SRCS = test/test_canvas_and_pixels.c \
 			test/test_tuples_comparison.c \
 			test/test_tuples_basic_operations.c \
 			test/test_tuples_complex_operations.c
+			
 
 TEST_OBJS = $(patsubst test/%.c,object/%.o,$(TEST_SRCS))
 
@@ -86,42 +90,50 @@ PROJECT_TEST_OBJS = $(filter-out object/main.o,$(OBJS))
 all: $(NAME)
 
 
-$(NAME): $(OBJS)
+$(NAME): $(OBJS) $(MLX_DIR)/libmlx.a
 	$(MAKE) -C $(LIBFT_DIR)
 	$(CC) $(OBJS) -L$(LIBFT_DIR) -lft $(LDLIBS) -o $(NAME)
+
+$(MLX_DIR)/libmlx.a:
+	cd $(MLX_DIR) && sh ./configure
 
 
 object/%.o: srcs/%.c
 	@mkdir -p object
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) $(MINILIBX) -c $< -o $@
 
 
 test: $(TEST_NAME)
 	./$(TEST_NAME)
 
 
-$(TEST_NAME): $(TEST_OBJS) $(PROJECT_TEST_OBJS)
+$(TEST_NAME): $(TEST_OBJS) $(PROJECT_TEST_OBJS) $(MLX_DIR)/libmlx.a
 	$(MAKE) -C $(LIBFT_DIR)
 	$(CC) $(TEST_OBJS) $(PROJECT_TEST_OBJS) \
 		-L$(LIBFT_DIR) -lft \
-		$(CRITERION_LIB) \
+		$(CRITERION_LIBS) \
 		$(LDLIBS) \
 		-o $(TEST_NAME)
 
 
 object/test_%.o: test/test_%.c
 	@mkdir -p object
-	$(CC) $(CFLAGS) $(CPPFLAGS) $(CRITERION_INC) -c $< -o $@
+	$(CC) $(CFLAGS) $(MINILIBX) $(CRITERION_CFLAGS) -c $< -o $@
+	@echo "Compiled $< into $@"
 
 
 clean:
 	$(MAKE) -C $(LIBFT_DIR) clean
-	rm -f $(OBJS) $(TEST_OBJS)
+	@echo "Libft has been cleaned"
+	rm -f $(OBJS) $(TEST_OBJS) *.o srcs/*.o test/*.o
+	@echo "Objects have been cleaned"
 
 
 fclean: clean
 	$(MAKE) -C $(LIBFT_DIR) fclean
+	@echo "Libft has been cleaned"
 	rm -f $(NAME) $(TEST_NAME)
+	@echo "Project has been cleaned"
 
 
 re: fclean all
