@@ -1,16 +1,12 @@
 CC = cc
 
 NAME = miniRT
-TEST_NAME = miniRT_test
 
 CFLAGS = -Wall -Wextra -Werror
 MLX_DIR = include/mlx-linux
 MINILIBX = -I/usr/include -I$(MLX_DIR) -O3
 MLX_LIBS = -L$(MLX_DIR) -lmlx -lXext -lX11
 LDLIBS = $(MLX_LIBS) -lm
-
-CRITERION_CFLAGS ?=
-CRITERION_LIBS ?= -lcriterion
 
 LIBFT_DIR = libft
 SRCS = srcs/colors_basics.c \
@@ -56,36 +52,7 @@ SRCS = srcs/colors_basics.c \
 	   srcs/utils_clean_gnl.c \
 	   srcs/main.c \
 
-OBJS = $(patsubst srcs/%.c,object/%.o,$(SRCS))
-
-
-TEST_SRCS = test/test_canvas_and_pixels.c \
-			test/test_intersection.c \
-			test/test_light_color_at_point.c \
-			test/test_light_objects_normal_cy.c \
-			test/test_light_phong_model.c \
-			test/test_light_reflection.c \
-			test/test_light_sphere_normal.c \
-			test/test_colors_basics.c \
-			test/test_colors_and_canvas.c \
-			test/test_matrix_basics.c \
-			test/test_matrix_determinant.c \
-			test/test_matrix_inversion.c \
-			test/test_matrix_operations.c \
-			test/test_parsing.c \
-			test/test_transformations.c \
-			test/test_tuples_creation.c \
-			test/test_tuples_comparison.c \
-			test/test_tuples_basic_operations.c \
-			test/test_tuples_complex_operations.c
-			
-
-TEST_OBJS = $(patsubst test/%.c,object/%.o,$(TEST_SRCS))
-
-
-# Tous les objets du projet sauf main.o et parsing_list.o
-PROJECT_TEST_OBJS = $(filter-out object/main.o,$(OBJS))
-
+OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
 
@@ -101,25 +68,6 @@ $(MLX_DIR)/libmlx.a:
 object/%.o: srcs/%.c
 	@mkdir -p object
 	$(CC) $(CFLAGS) $(MINILIBX) -c $< -o $@
-
-
-test: $(TEST_NAME)
-	./$(TEST_NAME)
-
-
-$(TEST_NAME): $(TEST_OBJS) $(PROJECT_TEST_OBJS) $(MLX_DIR)/libmlx.a
-	$(MAKE) -C $(LIBFT_DIR)
-	$(CC) $(TEST_OBJS) $(PROJECT_TEST_OBJS) \
-		-L$(LIBFT_DIR) -lft \
-		$(CRITERION_LIBS) \
-		$(LDLIBS) \
-		-o $(TEST_NAME)
-
-
-object/test_%.o: test/test_%.c
-	@mkdir -p object
-	$(CC) $(CFLAGS) $(MINILIBX) $(CRITERION_CFLAGS) -c $< -o $@
-	@echo "Compiled $< into $@"
 
 
 clean:
