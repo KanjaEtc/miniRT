@@ -9,47 +9,47 @@ MLX_LIBS = -L$(MLX_DIR) -lmlx -lXext -lX11
 LDLIBS = $(MLX_LIBS) -lm
 
 LIBFT_DIR = libft
-SRCS = srcs/colors_basics.c \
-		srcs/colors_operations.c \
-	   srcs/canvas_and_colors.c \
-	   srcs/canvas_creation.c \
-	   srcs/canvas_pixel_to_point.c \
-	   srcs/canvas_pixel_to_point2.c \
+SRCS = srcs/colors/colors_basics.c \
+	   srcs/colors/colors_operations.c \
+	   srcs/canvas/canvas_and_colors.c \
+	   srcs/canvas/canvas_creation.c \
+	   srcs/canvas/canvas_pixel_to_point.c \
+	   srcs/canvas/canvas_pixel_to_point2.c \
 	   srcs/display.c \
-	   srcs/intersection.c \
-	   srcs/intersection_cylinder.c \
-	   srcs/intersection_sphere.c \
-	   srcs/intersection_plane.c \
-	   srcs/light_color_at_point.c \
-	   srcs/light_objects_normal_cy.c \
-	   srcs/light_phong_model.c \
-	   srcs/light_reflection.c \
-	   srcs/light_sphere_normal.c \
-	   srcs/matrix_basics.c \
-	   srcs/matrix_operations.c \
-	   srcs/matrix_determinant.c \
-	   srcs/matrix_inversion.c \
+	   srcs/intersections/intersection.c \
+	   srcs/intersections/intersection_cylinder.c \
+	   srcs/intersections/intersection_sphere.c \
+	   srcs/intersections/intersection_plane.c \
+	   srcs/light/light_color_at_point.c \
+	   srcs/light/light_objects_normal_cy.c \
+	   srcs/light/light_phong_model.c \
+	   srcs/light/light_reflection.c \
+	   srcs/light/light_sphere_normal.c \
+	   srcs/matrix/matrix_basics.c \
+	   srcs/matrix/matrix_operations.c \
+	   srcs/matrix/matrix_determinant.c \
+	   srcs/matrix/matrix_inversion.c \
 	   srcs/mlx_window.c \
-	   srcs/parsing.c \
-	   srcs/parsing_check_identifiers.c \
-	   srcs/parsing_create_world.c \
-	   srcs/parsing_infos_validity.c \
-	   srcs/parsing_init_struct.c \
-	   srcs/parsing_init_list.c \
-	   srcs/parsing_fill_world.c \
+	   srcs/parsing/parsing.c \
+	   srcs/parsing/parsing_check_identifiers.c \
+	   srcs/parsing/parsing_create_world.c \
+	   srcs/parsing/parsing_infos_validity.c \
+	   srcs/parsing/parsing_init_struct.c \
+	   srcs/parsing/parsing_init_list.c \
+	   srcs/parsing/parsing_fill_world.c \
 	   srcs/ray_sphere_intersection.c \
 	   srcs/transformations.c \
-	   srcs/tuples_creation.c \
-	   srcs/tuples_utils.c \
-	   srcs/tuples_comparison.c \
-	   srcs/tuples_basic_operations.c \
-	   srcs/tuples_complex_operations.c \
-	   srcs/utils_free.c \
-	   srcs/utils_free_struct.c \
-	   srcs/utils_array.c \
-	   srcs/utils_list_addback.c \
-	   srcs/utils_list_clear.c \
-	   srcs/utils_clean_gnl.c \
+	   srcs/tuples/tuples_creation.c \
+	   srcs/tuples/tuples_utils.c \
+	   srcs/tuples/tuples_comparison.c \
+	   srcs/tuples/tuples_basic_operations.c \
+	   srcs/tuples/tuples_complex_operations.c \
+	   srcs/utils/utils_free.c \
+	   srcs/utils/utils_free_struct.c \
+	   srcs/utils/utils_array.c \
+	   srcs/utils/utils_list_addback.c \
+	   srcs/utils/utils_list_clear.c \
+	   srcs/utils/utils_clean_gnl.c \
 	   srcs/main.c \
 
 OBJS = $(SRCS:.c=.o)

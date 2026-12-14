@@ -11,9 +11,23 @@ Test(canvas, color_creator)
 	cr_assert_eq(color->w, -1);
 }
 
-// Test(cavas, color_creator_bad_arguments)
-// {
-// 	cr_assert_null(ft_color_creator(0, 01111, -1.8));
-// 	cr_assert_null(ft_color_creator(0, -1, 0));
-// 	cr_assert_null(ft_color_creator(280, 1, 0));
-// }
+Test(canvas, is_a_color)
+{
+	t_tuple *color = ft_color_creator(0, 01, +0.5);
+	t_tuple *not_color = ft_vector_creator(1, 0, 0);
+
+	cr_assert(ft_is_a_color(color));
+	cr_assert(!ft_is_a_color(not_color));
+}
+
+Test(canvas, colors_equality)
+{
+	t_tuple *color1 = ft_color_creator(0, 01, +0.5);
+	t_tuple *color2 = ft_color_creator(0, 01, +0.5);
+	t_tuple *color3 = ft_color_creator(0, 01, +0.5001);
+	t_tuple *not_color = ft_vector_creator(1, 0, 0);
+
+	cr_assert(ft_colors_equality(color1, color2));
+	cr_assert(!ft_colors_equality(color1, color3));
+	cr_assert(!ft_colors_equality(color1, not_color));
+}
