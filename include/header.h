@@ -211,6 +211,8 @@ t_tuple			*ft_color_creator(double x, double y, double z);
 t_tuple			*ft_colors_multiplication(t_tuple *c1, t_tuple *c2);
 t_tuple			*ft_color_by_ratio_multiplication(t_tuple *color, double ratio);
 t_tuple			*ft_colors_addition(t_tuple *c1, t_tuple *c2);
+t_tuple			*ft_colors_subtraction(t_tuple *c1, t_tuple *c2);
+
 
 /* =============================== DISPLAY ETC ============================== */
 
