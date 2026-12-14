@@ -56,9 +56,10 @@ SRCS = srcs/colors/colors_basics.c \
 	   srcs/utils/utils_clean_gnl.c \
 	   srcs/main.c \
 
-TEST_SRCS = test/test_colors_basics.c \
+TEST_SRCS = test/test_canvas_and_pixels.c \
+
+#test/test_colors_basics.c \
 #test/test_parsing.c 
-#test/test_canvas_and_pixels.c \
 # 			test/test_intersection.c \
 # 			test/test_light_color_at_point.c \
 # 			test/test_light_objects_normal_cy.c \
