@@ -8,4 +8,4 @@
 
 **TESTER LE CODE**
 
-make test (pas de main)
+make -f testMakefile.mk test (pas de main)
