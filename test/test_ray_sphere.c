@@ -48,12 +48,12 @@ Test(rays, ray_point_bad_arguments)
 Test(rays, create_sphere)
 {
     t_tuple *center = ft_point_creator(0, 0, 0);
-    double diameter = 2.0;
-    t_sphere *sphere = create_sphere(center, diameter);
+    double radius = 1.0;
+    t_sphere *sphere = create_sphere(center, radius);
 
     cr_assert(sphere != NULL);
     cr_assert(sphere->center == center);
-    cr_assert(sphere->diameter == diameter);
+    cr_assert(sphere->diameter == radius * 2);
 
     free(sphere);
 }
@@ -89,6 +89,66 @@ Test(rays, discriminant_no_intersection)
     int result = discriminant(sphere, ray);
 
     cr_assert(result == 0);
+
+    free(sphere);
+    free(ray);
+}
+
+Test(rays, ray_sphere_intersect)
+{
+    t_tuple *center = ft_point_creator(0, 0, 0);
+    double radius = 1.0;
+    t_sphere *sphere = create_sphere(center, radius);
+
+    t_tuple *origin = ft_point_creator(0, 0, -5);
+    t_tuple *direction = ft_vector_creator(0, 0, 1);
+    t_ray *ray = ft_create_ray(origin, direction);
+
+    t_intersection_list *result = ray_sphere_intersect(sphere, ray);
+
+    cr_assert(result != NULL);
+    cr_assert(result == sphere);
+    cr_assert(sphere->t_list->t_values[0] == 4.0);
+    cr_assert(sphere->t_list->next->t_values[1] == 6.0);
+
+    free(sphere);
+    free(ray);
+}
+
+Test(rays, ray_sphere_intersect_no_intersection)
+{
+    t_tuple *center = ft_point_creator(0, 0, 0);
+    double radius = 1.0;
+    t_sphere *sphere = create_sphere(center, radius);
+
+    t_tuple *origin = ft_point_creator(0, 0, -5);
+    t_tuple *direction = ft_vector_creator(0, 1, 0);
+    t_ray *ray = ft_create_ray(origin, direction);
+
+    t_intersection_list *result = ray_sphere_intersect(sphere, ray);
+
+    cr_assert(result == NULL);
+
+    free(sphere);
+    free(ray);
+}
+
+Test(rays, ray_sphere_intersect_tangent)
+{
+    t_tuple *center = ft_point_creator(0, 0, 0);
+    double radius = 1.0;
+    t_sphere *sphere = create_sphere(center, radius);
+
+    t_tuple *origin = ft_point_creator(0, 1, -5);
+    t_tuple *direction = ft_vector_creator(0, 0, 1);
+    t_ray *ray = ft_create_ray(origin, direction);
+
+    t_intersection_list *result = ray_sphere_intersect(sphere, ray);
+
+    cr_assert(result != NULL);
+    cr_assert(result == sphere->t_list);
+    cr_assert(sphere->t_list->t_values[0] == 5.0);
+    cr_assert(sphere->t_list->next->t_values[1] == 5.0);
 
     free(sphere);
     free(ray);

@@ -31,33 +31,6 @@ typedef struct s_tuple
 	double	w;
 }	t_tuple;
 
-typedef struct s_sphere
-{
-	t_tuple			*center;
-	t_tuple			*color;
-	double			diameter;
-	// t_intersection	**intersections;
-	struct s_sphere	*next;
-}	t_sphere;
-
-typedef struct s_plane
-{
-	t_tuple			*point;
-	t_tuple			*normal;
-	t_tuple			*color;
-	struct s_plane	*next;
-}	t_plane;
-
-typedef struct s_cylinder
-{
-	t_tuple				*center;
-	t_tuple				*axis;
-	t_tuple				*color;
-	double				diameter;
-	double				height;
-	struct s_cylinder	*next;
-}	t_cylinder;
-
 typedef struct s_light
 {
 	t_tuple			*origin;
@@ -86,20 +59,6 @@ typedef struct s_canvas
 	t_tuple	**pixel_grid;
 }	t_canvas;
 
-typedef struct s_world
-{
-	t_canvas	*canvas;
-
-	t_ambient	*ambient;
-	t_camera	*camera;
-
-	t_light		*lights;
-
-	t_sphere	*spheres;
-	t_cylinder	*cylinders;
-	t_plane		*planes;
-
-}	t_world;
 
 typedef struct s_object
 {
@@ -117,12 +76,47 @@ typedef struct s_object
 
 typedef struct s_intersection
 {
+	double		*t_value;
+	t_object	*object;
 	t_tuple		*coordinates;
 	t_tuple		*color;
 
 	double		distance_to_camera;
-	t_object	*object;
 }	t_intersection;
+
+typedef struct s_intersection_list
+{
+	t_intersection				*intersection;
+	struct s_intersection_list	*next;
+}	t_intersection_list;
+
+typedef struct s_sphere
+{
+	t_tuple			*center;
+	t_tuple			*color;
+	double			diameter;
+	t_intersection_list	**t_list;
+	struct s_sphere	*next;
+}	t_sphere;
+
+typedef struct s_plane
+{
+	t_tuple			*point;
+	t_tuple			*normal;
+	t_tuple			*color;
+	struct s_plane	*next;
+}	t_plane;
+
+typedef struct s_cylinder
+{
+	t_tuple				*center;
+	t_tuple				*axis;
+	t_tuple				*color;
+	double				diameter;
+	double				height;
+	struct s_cylinder	*next;
+}	t_cylinder;
+
 
 typedef struct s_matrix
 {
@@ -135,6 +129,22 @@ typedef struct s_ray
 	t_tuple	*origin;
 	t_tuple	*direction;
 }	t_ray;
+
+typedef struct s_world
+{
+	t_canvas	*canvas;
+
+	t_ambient	*ambient;
+	t_camera	*camera;
+
+	t_light		*lights;
+
+	t_sphere	*spheres;
+	t_cylinder	*cylinders;
+	t_plane		*planes;
+
+}	t_world;
+
 
 typedef struct s_raytracer
 {
@@ -247,6 +257,8 @@ t_intersection	*ft_ray_cylinders_intersection(t_world *world, t_ray *ray);
 /* intersection_sphere.c */
 t_intersection	*ft_ray_spheres_intersection(t_world *world, t_ray *ray);
 
+t_intersection *sphere_intersection(t_world *world, t_ray *ray);
+
 /* =============================== LIGHT ============================== */
 
 /* light_color_at_point.c */
@@ -298,7 +310,8 @@ t_matrix		*ft_inverse(t_matrix *m);
 t_ray			*ft_create_ray(t_tuple *origin, t_tuple *direction);
 t_tuple			*ft_ray_point_distance(t_ray *ray, double t);
 int				discriminant(t_sphere *sphere, t_ray *ray);
-t_sphere *create_sphere (t_tuple *center, double diameter);
+t_sphere		*create_sphere (t_tuple *center, double radius);
+t_intersection_list	*ray_sphere_intersect(t_sphere *sphere, t_ray *ray);
 
 /* ============================ TRANSFORMATIONS =========================== */
 
