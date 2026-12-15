@@ -14,25 +14,27 @@
 
 int	main(int argc, char **argv)
 {
-	t_world	*world;
+	t_raytracer *raytracer;
 	// t_intersection *intersection;
 	// t_ray *ray;
 	// t_tuple *color;
-	// t_raytracer *raytracer;
+	// 
 
 	if (argc != 2)
 		return (printf("Usage: %s <scene.rt>\n", argv[0]), 1);
-	world = ft_parser(argv[1]);
-	if (!world)
-		return (printf("Failed to parse world. Please check your scene file.\n"), 1);
-	// raytracer = malloc(sizeof(t_raytracer));
-	// if (!raytracer)
-	// 	return (ft_free_world(world), 1);
-	// raytracer->world = world;
+	raytracer = malloc(sizeof(t_raytracer));
+	if (!raytracer)
+		return (printf("Failed to allocate memory for raytracer.\n"), 1);
+	raytracer->world = ft_parser(argv[1]);
+	if (!raytracer->world)
+	{
+		printf("Failed to parse world. Please check your scene file.\n");
+		return (ft_free_world(raytracer->world), free(raytracer), 1);
+	}
 	// if (open_window(raytracer))
-	// 	return (free(raytracer), ft_free_world(world), 1);
-	// ray = ft_create_ray(world->camera->origin, world->camera->normal);
-	// intersection = ft_intersection(world, ray);
+	// 	return (free(raytracer), ft_free_world(raytracer->world), 1);
+	// ray = ft_create_ray(raytracer->world->camera->origin, raytracer->world->camera->normal);
+	// intersection = ft_intersection(raytracer->world, ray);
 	// if (!intersection)
 	// 	printf("intersection est NULL\n");
 	// else
@@ -46,12 +48,19 @@ int	main(int argc, char **argv)
 	// 	ft_free_intersection(intersection);
 	// }
 	// free(ray);
-	// mlx_loop(raytracer->mlx);
-	// mlx_destroy_window(raytracer->mlx, raytracer->window);
-	// mlx_destroy_display(raytracer->mlx);
-	// free(raytracer->mlx);
-	// free(raytracer);
-	printf("Test passed\n");
-	ft_free_world(world);
+	open_window(raytracer);
+	int i = 0;
+	while (i <= 1000)
+	{
+		mlx_pixel_put(raytracer->mlx, raytracer->window, i, 100, 0xFF0800);
+		i++;
+	}
+
+	mlx_loop(raytracer->mlx);
+	mlx_destroy_window(raytracer->mlx, raytracer->window);
+	mlx_destroy_display(raytracer->mlx);
+	free(raytracer->mlx);
+	ft_free_world(raytracer->world);
+	free(raytracer);
 	return (0);
 }

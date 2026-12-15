@@ -29,7 +29,8 @@ SRCS = srcs/colors/colors_basics.c \
 	   srcs/matrix/matrix_operations.c \
 	   srcs/matrix/matrix_determinant.c \
 	   srcs/matrix/matrix_inversion.c \
-	   srcs/mlx_window.c \
+	   srcs/mlx/mlx_window.c \
+	   srcs/mlx/mlx_image.c \
 	   srcs/parsing/parsing.c \
 	   srcs/parsing/parsing_check_identifiers.c \
 	   srcs/parsing/parsing_create_world.c \

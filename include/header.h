@@ -140,6 +140,7 @@ typedef struct s_raytracer
 	void	*mlx;
 	void	*window;
 	t_world	*world;
+	void	*image;
 }	t_raytracer;
 
 /* =============================== PARSER ============================== */
@@ -213,6 +214,8 @@ t_tuple			*ft_color_by_ratio_multiplication(t_tuple *color, double ratio);
 t_tuple			*ft_colors_addition(t_tuple *c1, t_tuple *c2);
 t_tuple			*ft_colors_subtraction(t_tuple *c1, t_tuple *c2);
 
+/* colors_convertions.c */
+int				rgb_to_int(t_tuple *color);
 
 /* =============================== DISPLAY ETC ============================== */
 
@@ -364,8 +367,12 @@ int				ft_array_length(char **array);
 /* utils_clean_gnl.c */
 void			ft_clean_gnl(int fd);
 
-/*-----WINDOW-----*/
+/*==========MLX==========*/
+
+/* mlx_window.c */
 int				open_window(t_raytracer *raytracer);
 int				close_window(t_raytracer *raytracer);
+
+/* mlx_image.c */
 
 #endif

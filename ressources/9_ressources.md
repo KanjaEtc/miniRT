@@ -24,3 +24,7 @@
 *Phong model* : https://rodolphe-vaillant.fr/entry/85/phong-illumination-model-cheat-sheet
 
 *reflexion lumineuse* : https://euler.ac-versailles.fr/IMG/pdf/raytracing.pdf
+
+*minilibX* : https://harm-smits.github.io/42docs/libs/minilibx/getting_started.html#writing-pixels-to-a-image \ 
+
+https://gontjarow.github.io/MiniLibX/mlx-tutorial-draw-pixel.html

@@ -15,6 +15,7 @@ LIBFT_DIR = libft
 
 SRCS = srcs/colors/colors_basics.c \
 	   srcs/colors/colors_operations.c \
+	   srcs/colors/colors_convertions.c \
 	   srcs/canvas/canvas_and_colors.c \
 	   srcs/canvas/canvas_creation.c \
 	   srcs/canvas/canvas_pixel_to_point.c \
@@ -33,7 +34,8 @@ SRCS = srcs/colors/colors_basics.c \
 	   srcs/matrix/matrix_operations.c \
 	   srcs/matrix/matrix_determinant.c \
 	   srcs/matrix/matrix_inversion.c \
-	   srcs/mlx_window.c \
+	   srcs/mlx/mlx_window.c \
+	   srcs/mlx/mlx_image.c \
 	   srcs/parsing/parsing.c \
 	   srcs/parsing/parsing_check_identifiers.c \
 	   srcs/parsing/parsing_create_world.c \
@@ -56,7 +58,8 @@ SRCS = srcs/colors/colors_basics.c \
 	   srcs/utils/utils_clean_gnl.c \
 	   srcs/main.c \
 
-TEST_SRCS = test/Pass/test_canvas_and_pixels.c \
+TEST_SRCS = test/test_colors_convertions.c \
+#test/Pass/test_canvas_and_pixels.c \
 			test/Pass/test_colors_basics.c \
 			test/Pass/test_parsing.c 
 # 			test/test_intersection.c \

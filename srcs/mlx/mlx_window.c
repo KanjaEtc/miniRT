@@ -1,4 +1,4 @@
-#include "../include/header.h"
+#include "../../include/header.h"
 
 int open_window(t_raytracer *raytracer)
 {
@@ -21,7 +21,9 @@ int open_window(t_raytracer *raytracer)
     return (0);
 }
 
-int close_window(t_raytracer *raytracer)
-{
-    return (mlx_loop_end(raytracer->mlx));
-}
+// int key_handling(t_raytracer *raytracer, int keycode)
+// {
+//     if (keycode == 65307)
+//         exit(0);
+//     return (0);
+// }
