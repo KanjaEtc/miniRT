@@ -11,6 +11,7 @@ LDLIBS = $(MLX_LIBS) -lm
 LIBFT_DIR = libft
 SRCS = srcs/colors/colors_basics.c \
 	   srcs/colors/colors_operations.c \
+	   srcrc/colors/colors_convertions.c \
 	   srcs/canvas/canvas_and_colors.c \
 	   srcs/canvas/canvas_creation.c \
 	   srcs/canvas/canvas_pixel_to_point.c \

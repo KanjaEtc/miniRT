@@ -36,6 +36,7 @@ typedef struct s_sphere
 	t_tuple			*center;
 	t_tuple			*color;
 	double			diameter;
+	// t_intersection	**intersections;
 	struct s_sphere	*next;
 }	t_sphere;
 
@@ -295,6 +296,9 @@ t_matrix		*ft_inverse(t_matrix *m);
 
 /* ray_sphere_intersection.c */
 t_ray			*ft_create_ray(t_tuple *origin, t_tuple *direction);
+t_tuple			*ft_ray_point_distance(t_ray *ray, double t);
+int				discriminant(t_sphere *sphere, t_ray *ray);
+t_sphere *create_sphere (t_tuple *center, double diameter);
 
 /* ============================ TRANSFORMATIONS =========================== */
 

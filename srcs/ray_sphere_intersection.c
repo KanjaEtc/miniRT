@@ -24,14 +24,41 @@ t_ray	*ft_create_ray(t_tuple *origin, t_tuple *direction)
 	return (ray);
 }
 
-// t_sphere *create_sphere (t_tuple *center, double radius)
-// {
-//     t_sphere *sphere = malloc(sizeof(t_sphere));
-//     if (!sphere)
-//         return (NULL);
-//     sphere->center = center;
-//     sphere->radius = radius;
-//     return (sphere);
-// }
+t_tuple *ft_ray_point_distance(t_ray *ray, double t)
+{
+	t_tuple	*point;
 
-// intersect(sphere, ray)
+	if (!ray || t < 0)
+		return (NULL);
+	point = ft_vector_by_scalar_multiplication(ray->direction, t);
+	if (!point)
+		return (NULL);
+	point = ft_tuples_addition(ray->origin, point);
+	if (!point)
+		return (NULL);
+	return (point);
+}
+
+t_sphere *create_sphere (t_tuple *center, double diameter)
+{
+    t_sphere *sphere = malloc(sizeof(t_sphere));
+    if (!sphere)
+        return (NULL);
+    sphere->center = center;
+    sphere->diameter = diameter;
+    return (sphere);
+}
+
+int discriminant(t_sphere *sphere, t_ray *ray)
+{
+	t_tuple *origin_to_center = ft_tuples_subtraction(ray->origin, sphere->center);
+	if (!origin_to_center)
+		return (0);
+	double a = ft_dot_product(ray->direction, ray->direction);
+	double b = 2 * ft_dot_product(ray->direction, origin_to_center);
+	double c = ft_dot_product(origin_to_center, origin_to_center) - (sphere->diameter / 2) * (sphere->diameter / 2);
+	double discriminant = b * b - 4 * a * c;
+	if (discriminant < 0)
+		return (0);
+	return (1);
+}

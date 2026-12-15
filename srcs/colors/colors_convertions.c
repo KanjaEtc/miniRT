@@ -12,3 +12,5 @@ int rgb_to_int(t_tuple *color)
 
     return (color_int);
 }
+
+// void hex_to_mlx()

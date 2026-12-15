@@ -58,8 +58,14 @@ SRCS = srcs/colors/colors_basics.c \
 	   srcs/utils/utils_clean_gnl.c \
 	   srcs/main.c \
 
-TEST_SRCS = test/test_colors_convertions.c \
-#test/Pass/test_canvas_and_pixels.c \
+TEST_SRCS = test/test_ray_sphere.c
+#test/Pass/test_tuples_creation.c \
+			test/Pass/test_tuples_comparison.c \
+ 			test/Pass/test_tuples_basic_operations.c \
+ 			test/Pass/test_tuples_complex_operations.c \
+			test/Pass/test_colors_and_canvas.c \
+			test/Pass/test_colors_convertions.c \
+			test/Pass/test_canvas_and_pixels.c \
 			test/Pass/test_colors_basics.c \
 			test/Pass/test_parsing.c 
 # 			test/test_intersection.c \
@@ -68,18 +74,14 @@ TEST_SRCS = test/test_colors_convertions.c \
 # 			test/test_light_phong_model.c \
 # 			test/test_light_reflection.c \
 # 			test/test_light_sphere_normal.c \
-# 			
-# 			test/test_colors_and_canvas.c \
 # 			test/test_matrix_basics.c \
 # 			test/test_matrix_determinant.c \
 # 			test/test_matrix_inversion.c \
 # 			test/test_matrix_operations.c 
 			
 # 			test/test_transformations.c \
-# 			test/test_tuples_creation.c \
-# 			test/test_tuples_comparison.c \
-# 			test/test_tuples_basic_operations.c \
-# 			test/test_tuples_complex_operations.c #
+# 			
+# 			 #
 			
 TEST_OBJS = $(TEST_SRCS:.c=.o)
 PROJECT_TEST_OBJS = $(filter-out srcs/main.o,$(SRCS:.c=.o))

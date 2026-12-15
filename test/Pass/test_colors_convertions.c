@@ -1,4 +1,4 @@
-#include "../include/header.h"
+#include "../../include/header.h"
 # include <criterion/criterion.h>
 
 Test(colors, rgb_to_int)

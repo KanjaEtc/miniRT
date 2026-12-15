@@ -17,7 +17,7 @@ int open_window(t_raytracer *raytracer)
         printf("Error: mlx_new_window failed\n");
         return (1);
     }
-    mlx_hook(raytracer->window, 17, 0, close_window, raytracer);
+    // mlx_hook(raytracer->window, 17, 0, close_window, raytracer);
     return (0);
 }
 

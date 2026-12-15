@@ -1,4 +1,4 @@
-#include "../include/header.h"
+#include "../../include/header.h"
 # include <criterion/criterion.h>
 
 Test(canvas, write_pixel_color_bad_arguments)
