@@ -12,6 +12,34 @@
 
 #include "../../include/header.h"
 
+t_ray	*ft_create_ray(t_tuple *origin, t_tuple *direction)
+{
+	t_ray	*ray;
+
+	ray = malloc(sizeof(t_ray));
+	if (!ray)
+		return (NULL);
+	ray->origin = origin;
+	ray->direction = direction;
+	return (ray);
+}
+
+t_tuple *ft_ray_point_distance(t_ray *ray, double t)
+{
+	t_tuple	*point;
+	t_tuple	*scaled;
+
+	if (!ray)
+		return (NULL);
+	scaled = ft_vector_by_scalar_multiplication(ray->direction, t);
+	if (!scaled)
+		return (NULL);
+	point = ft_tuples_addition(ray->origin, scaled);
+	free(scaled);
+	return (point);
+}
+
+
 t_intersection	*ft_add_dist(t_world *world,
 	t_intersection *intersection, double distance)
 {
@@ -24,27 +52,27 @@ t_intersection	*ft_closest_intersection(t_intersection *i1, t_intersection *i2,
 	t_intersection *i3)
 {
 	double	min;
-	int		closest;
+	t_intersection	*closest;
 
-	min = -1;
-	closest = 1;
-	if (i1)
+	min = DBL_MAX;
+	closest = i1;
+	if (i1 && i1->distance_to_camera >= 0 && i1->distance_to_camera < min)
 		min = i1->distance_to_camera;
-	if (i2 && i2->distance_to_camera < min)
+	if (i2 && i2->distance_to_camera >= 0 && i2->distance_to_camera < min)
 	{
 		min = i2->distance_to_camera;
-		closest = 2;
+		closest = i2;
 	}
-	if (i3 && i3->distance_to_camera < min)
+	if (i3 && i3->distance_to_camera >= 0 && i3->distance_to_camera < min)
 	{
 		min = i3->distance_to_camera;
-		closest = 3;
+		closest = i3;
 	}
-	if (closest == 1)
+	if (closest == i1)
 		return (ft_free_intersection(i2), ft_free_intersection(i3), i1);
-	if (closest == 2)
+	if (closest == i2)
 		return (ft_free_intersection(i1), ft_free_intersection(i3), i2);
-	return (ft_free_intersection(i1), ft_free_intersection(i1), i3);
+	return (ft_free_intersection(i1), ft_free_intersection(i2), i3);
 }
 
 t_intersection	*ft_intersection(t_world *world, t_ray *ray)

@@ -43,7 +43,6 @@ SRCS = srcs/colors/colors_basics.c \
 	   srcs/parsing/parsing_init_struct.c \
 	   srcs/parsing/parsing_init_list.c \
 	   srcs/parsing/parsing_fill_world.c \
-	   srcs/ray_sphere_intersection.c \
 	   srcs/transformations.c \
 	   srcs/tuples/tuples_creation.c \
 	   srcs/tuples/tuples_utils.c \

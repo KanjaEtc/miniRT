@@ -11,11 +11,20 @@ LDLIBS = $(MLX_LIBS) -lm
 LIBFT_DIR = libft
 SRCS = srcs/colors/colors_basics.c \
 	   srcs/colors/colors_operations.c \
-	   srcrc/colors/colors_convertions.c \
+	   srcs/colors/colors_convertions.c \
 	   srcs/canvas/canvas_and_colors.c \
 	   srcs/canvas/canvas_creation.c \
 	   srcs/canvas/canvas_pixel_to_point.c \
 	   srcs/canvas/canvas_pixel_to_point2.c \
+	   srcs/mlx/mlx_window.c \
+	   srcs/mlx/mlx_image.c \
+	   srcs/parsing/parsing.c \
+	   srcs/parsing/parsing_check_identifiers.c \
+	   srcs/parsing/parsing_create_world.c \
+	   srcs/parsing/parsing_infos_validity.c \
+	   srcs/parsing/parsing_init_struct.c \
+	   srcs/parsing/parsing_init_list.c \
+	   srcs/parsing/parsing_fill_world.c \
 	   srcs/display.c \
 	   srcs/intersections/intersection.c \
 	   srcs/intersections/intersection_cylinder.c \
@@ -30,16 +39,6 @@ SRCS = srcs/colors/colors_basics.c \
 	   srcs/matrix/matrix_operations.c \
 	   srcs/matrix/matrix_determinant.c \
 	   srcs/matrix/matrix_inversion.c \
-	   srcs/mlx/mlx_window.c \
-	   srcs/mlx/mlx_image.c \
-	   srcs/parsing/parsing.c \
-	   srcs/parsing/parsing_check_identifiers.c \
-	   srcs/parsing/parsing_create_world.c \
-	   srcs/parsing/parsing_infos_validity.c \
-	   srcs/parsing/parsing_init_struct.c \
-	   srcs/parsing/parsing_init_list.c \
-	   srcs/parsing/parsing_fill_world.c \
-	   srcs/ray_sphere_intersection.c \
 	   srcs/transformations.c \
 	   srcs/tuples/tuples_creation.c \
 	   srcs/tuples/tuples_utils.c \
