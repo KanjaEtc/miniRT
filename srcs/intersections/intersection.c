@@ -44,7 +44,7 @@ t_intersection	*ft_add_dist(t_world *world,
 	t_intersection *intersection, double distance)
 {
 	if (world && intersection)
-		return (intersection->distance_to_camera = distance, intersection);
+		return (intersection->distance_to_origin = distance, intersection);
 	return (NULL);
 }
 
@@ -56,16 +56,16 @@ t_intersection	*ft_closest_intersection(t_intersection *i1, t_intersection *i2,
 
 	min = DBL_MAX;
 	closest = i1;
-	if (i1 && i1->distance_to_camera >= 0 && i1->distance_to_camera < min)
-		min = i1->distance_to_camera;
-	if (i2 && i2->distance_to_camera >= 0 && i2->distance_to_camera < min)
+	if (i1 && i1->distance_to_origin >= 0 && i1->distance_to_origin < min)
+		min = i1->distance_to_origin;
+	if (i2 && i2->distance_to_origin >= 0 && i2->distance_to_origin < min)
 	{
-		min = i2->distance_to_camera;
+		min = i2->distance_to_origin;
 		closest = i2;
 	}
-	if (i3 && i3->distance_to_camera >= 0 && i3->distance_to_camera < min)
+	if (i3 && i3->distance_to_origin >= 0 && i3->distance_to_origin < min)
 	{
-		min = i3->distance_to_camera;
+		min = i3->distance_to_origin;
 		closest = i3;
 	}
 	if (closest == i1)

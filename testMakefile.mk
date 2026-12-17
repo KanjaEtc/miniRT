@@ -5,11 +5,17 @@ TEST_NAME = miniRT_test
 CFLAGS = -Wall -Wextra -Werror
 MLX_DIR = include/mlx-linux
 MINILIBX = -I/usr/include -I$(MLX_DIR) -O3
+
 MLX_LIBS = -L$(MLX_DIR) -lmlx -lXext -lX11
 LDLIBS = $(MLX_LIBS) -lm
 
-CRITERION_CFLAGS ?=
-CRITERION_LIBS ?= -lcriterion
+#For Mady's laptop
+#CRITERION_CFLAGS ?=
+#CRITERION_LIBS ?= -lcriterion
+
+#For 42 monitors
+CRITERION_INC = -I /home/marotsen/Criterion/include
+CRITERION_LIBS = -L /home/marotsen/Criterion/build/src -lcriterion
 
 LIBFT_DIR = libft
 
@@ -20,7 +26,7 @@ SRCS = srcs/colors/colors_basics.c \
 	   srcs/canvas/canvas_creation.c \
 	   srcs/canvas/canvas_pixel_to_point.c \
 	   srcs/canvas/canvas_pixel_to_point2.c \
-	   srcs/display.c \
+	   srcs/debug.c \
 	   srcs/intersections/intersection.c \
 	   srcs/intersections/intersection_cylinder.c \
 	   srcs/intersections/intersection_sphere.c \
@@ -89,11 +95,15 @@ srcs/%.o: srcs/%.c
 	$(CC) $(CFLAGS) $(MINILIBX) -c $< -o $@
 
 test/%.o: test/%.c
-	$(CC) $(CFLAGS) $(MINILIBX) -c $< -o $@
+	$(CC) $(CFLAGS) $(MINILIBX) $(CRITERION_INC) -c $< -o $@
 
+#For Mady's laptop
+#$(MLX_DIR)/libmlx.a:
+#	cd $(MLX_DIR) && sh ./configure
+
+#For 42 monitors
 $(MLX_DIR)/libmlx.a:
-	cd $(MLX_DIR) && sh ./configure
-
+	cd $(MLX_DIR) && MAKEFLAGS='CFLAGS=-O3\ -I/usr/include\ -std=gnu17\ -I..\ -g' sh ./configure
 test: $(TEST_NAME)
 	./$(TEST_NAME)
 

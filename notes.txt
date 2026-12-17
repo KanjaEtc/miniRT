@@ -4,3 +4,19 @@ A FAIRE
 - parsing : il faut detecter les 20. et les 20! par ex
 - remplacer les printf par des strerror / perror
 - gerer les cas de 0 et infinite de solutions
+
+---
+ray = ft_create_ray(raytracer->world->camera->origin, raytracer->world->camera->normal);
+	// intersection = ft_intersection(raytracer->world, ray);
+	// if (!intersection)
+	// 	printf("intersection est NULL\n");
+	// else
+	// {
+	// 	color = ft_color_at_a_point(world, intersection); (dans light-color-at-point)
+	// 	if (!color)
+	// 		printf("color est null\n");
+	// 	else
+	// 		printf("color = %f %f %f\n", color->x, color->y, color->z);
+
+    dans rgb-to-int :
+    rgb_to_int(ft_color_at_a_point(world, intersection))

@@ -68,7 +68,7 @@ typedef struct s_intersection
 	t_tuple		*coordinates;
 	t_tuple		*color;
 
-	double		distance_to_camera;
+	double		distance_to_origin;
 }	t_intersection;
 
 typedef struct s_intersection_list

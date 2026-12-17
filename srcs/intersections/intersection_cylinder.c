@@ -122,10 +122,10 @@ t_intersection	*ft_ray_cylinders_intersection(t_world *world, t_ray *ray)
 	{
 		tmp_intersection = ft_infinite_cylinder_intersection(world, ray,
 				tmp_cylinder);
-		if (tmp_intersection && tmp_intersection->distance_to_camera
+		if (tmp_intersection && tmp_intersection->distance_to_origin
 			< min_distance)
 		{
-			min_distance = tmp_intersection->distance_to_camera;
+			min_distance = tmp_intersection->distance_to_origin;
 			ft_free_intersection(intersection);
 			intersection = tmp_intersection;
 		}

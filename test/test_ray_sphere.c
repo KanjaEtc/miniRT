@@ -147,7 +147,7 @@ Test(rays, ft_ray_spheres_intersection_hit)
 
 	cr_assert(hit != NULL);
 	cr_assert_eq(hit->object, (t_object *)sphere);
-	cr_assert_eq(hit->distance_to_camera, 4.0);
+	cr_assert_eq(hit->distance_to_origin, 4.0);
 	cr_assert(hit->coordinates != NULL);
 	cr_assert_eq(hit->coordinates->z, -1.0);
 

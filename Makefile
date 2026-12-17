@@ -8,6 +8,7 @@ MINILIBX = -I/usr/include -I$(MLX_DIR) -O3
 MLX_LIBS = -L$(MLX_DIR) -lmlx -lXext -lX11
 LDLIBS = $(MLX_LIBS) -lm
 
+
 LIBFT_DIR = libft
 SRCS = srcs/colors/colors_basics.c \
 	   srcs/colors/colors_operations.c \

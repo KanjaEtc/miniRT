@@ -92,9 +92,9 @@ t_intersection	*ft_ray_planes_intersection(t_world *world, t_ray *ray)
 	{
 		tmp_intersection = ft_check_plane_intersection(world, ray, tmp_plane);
 		if (tmp_intersection && (min_distance == -1
-				|| tmp_intersection->distance_to_camera < min_distance))
+				|| tmp_intersection->distance_to_origin < min_distance))
 		{
-			min_distance = tmp_intersection->distance_to_camera;
+			min_distance = tmp_intersection->distance_to_origin;
 			ft_free_intersection(intersection);
 			intersection = ft_init_intersection_pl(
 					tmp_intersection->coordinates, tmp_plane);
