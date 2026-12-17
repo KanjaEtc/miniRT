@@ -98,9 +98,9 @@ t_tuple			*ft_colors_subtraction(t_tuple *c1, t_tuple *c2);
 /* colors_convertions.c */
 int				rgb_to_int(t_tuple *color);
 
-/* =============================== DISPLAY ETC ============================== */
+/* =============================== DEBUG ETC ============================== */
 
-/* display.c */
+/* debug.c */
 void			ft_display_matrix(t_matrix *matrix);
 void			ft_display_world(t_world *world);
 void			ft_display_tuple(t_tuple *t);
@@ -153,6 +153,11 @@ t_tuple			*ft_compute_spec(t_world *world, t_intersection *intersection);
 
 /* light_reflection.c */
 t_tuple			*ft_reflect(t_tuple *v_in, t_tuple *v_normal);
+
+/* =============================== MAIN/MINIRT ============================== */
+
+/* minirt.c */
+void	ft_minirt(t_raytracer *raytracer, t_canvas *canvas, t_tuple *origin);
 
 /* =============================== MATRICES ============================== */
 

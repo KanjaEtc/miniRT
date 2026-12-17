@@ -15,10 +15,7 @@
 int	main(int argc, char **argv)
 {
 	t_raytracer *raytracer;
-	// t_intersection *intersection;
-	// t_ray *ray;
-	// t_tuple *color;
-	// 
+	t_canvas	*canvas;
 
 	if (argc != 2)
 		return (printf("Usage: %s <scene.rt>\n", argv[0]), 1);
@@ -31,23 +28,11 @@ int	main(int argc, char **argv)
 		printf("Failed to parse world. Please check your scene file.\n");
 		return (ft_free_world(raytracer->world), free(raytracer), 1);
 	}
+	
+	canvas = ft_canvas_creator(1900, 1000);
+	ft_minirt(raytracer, canvas, raytracer->world->camera->origin);
 	// if (open_window(raytracer))
 	// 	return (free(raytracer), ft_free_world(raytracer->world), 1);
-	// ray = ft_create_ray(raytracer->world->camera->origin, raytracer->world->camera->normal);
-	// intersection = ft_intersection(raytracer->world, ray);
-	// if (!intersection)
-	// 	printf("intersection est NULL\n");
-	// else
-	// {
-	// 	color = ft_color_at_a_point(raytracer->world, intersection);
-	// 	if (!color)
-	// 		printf("color est null\n");
-	// 	else
-	// 		printf("color = %f %f %f\n", color->x, color->y, color->z);
-	// 	free(color);
-	// 	ft_free_intersection(intersection);
-	// }
-	// free(ray);
 	open_window(raytracer);
 	int i = 0;
 	while (i <= 1000)
@@ -61,6 +46,7 @@ int	main(int argc, char **argv)
 	mlx_destroy_display(raytracer->mlx);
 	free(raytracer->mlx);
 	ft_free_world(raytracer->world);
+	free(canvas);
 	free(raytracer);
 	return (0);
 }
