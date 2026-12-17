@@ -157,7 +157,7 @@ t_tuple			*ft_reflect(t_tuple *v_in, t_tuple *v_normal);
 /* =============================== MAIN/MINIRT ============================== */
 
 /* minirt.c */
-void	ft_minirt(t_raytracer *raytracer, t_canvas *canvas, t_tuple *origin);
+void			ft_minirt(t_raytracer *raytracer, t_canvas *canvas, t_tuple *origin);
 
 /* =============================== MATRICES ============================== */
 

@@ -39,6 +39,7 @@ SRCS = srcs/colors/colors_basics.c \
 	   srcs/matrix/matrix_operations.c \
 	   srcs/matrix/matrix_determinant.c \
 	   srcs/matrix/matrix_inversion.c \
+	   srcs/minirt.c \
 	   srcs/transformations.c \
 	   srcs/tuples/tuples_creation.c \
 	   srcs/tuples/tuples_utils.c \

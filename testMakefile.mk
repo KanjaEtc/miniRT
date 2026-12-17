@@ -34,6 +34,7 @@ SRCS = srcs/colors/colors_basics.c \
 	   srcs/matrix/matrix_operations.c \
 	   srcs/matrix/matrix_determinant.c \
 	   srcs/matrix/matrix_inversion.c \
+	   srcs/minirt.c \
 	   srcs/mlx/mlx_window.c \
 	   srcs/mlx/mlx_image.c \
 	   srcs/parsing/parsing.c \

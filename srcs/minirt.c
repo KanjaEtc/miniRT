@@ -40,5 +40,4 @@ void	ft_minirt(t_raytracer *raytracer, t_canvas *canvas, t_tuple *origin)
 			free(intersection);
 		}
 	}
-	return (1);
 }
