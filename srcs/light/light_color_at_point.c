@@ -19,22 +19,22 @@ static t_tuple	*ft_color_at_object_point(t_world *world,
 {
 	t_tuple	*amb;
 	t_tuple	*diff;
-	t_tuple	*spec;
+	// t_tuple	*spec;
 	t_tuple	*tmp;
 	t_tuple	*color;
 
 	amb = ft_compute_amb(world, intersection->object);
 	diff = ft_compute_diff(world, intersection);
-	spec = ft_compute_spec(world, intersection);
+	// spec = ft_compute_spec(world, intersection);
 	tmp = ft_colors_addition(amb, diff);
-	color = ft_colors_addition(tmp, spec);
+	// color = ft_colors_addition(tmp, spec);
 	free(amb);
 	free(diff);
-	free(spec);
+	// free(spec);
+	// free(tmp);
+	color = ft_color_by_ratio_multiplication(tmp, 255);
 	free(tmp);
-	tmp = ft_color_by_ratio_multiplication(color, 255);
-	free(color);
-	return (tmp);
+	return (color);
 }
 
 t_tuple	*ft_color_at_a_point(t_world *world, t_intersection *intersection)

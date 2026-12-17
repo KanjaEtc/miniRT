@@ -39,7 +39,7 @@ int	main(int argc, char **argv)
 	// 	printf("intersection est NULL\n");
 	// else
 	// {
-	// 	color = ft_color_at_a_point(world, intersection);
+	// 	color = ft_color_at_a_point(raytracer->world, intersection);
 	// 	if (!color)
 	// 		printf("color est null\n");
 	// 	else

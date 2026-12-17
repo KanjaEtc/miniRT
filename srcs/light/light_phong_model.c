@@ -12,29 +12,29 @@
 
 #include "../../include/header.h"
 
-t_tuple	*ft_compute_spec(t_world *world, t_intersection *intersection)
-{
-	t_tuple	*light_object_normal;
-	t_tuple	*camera_object_normal;
-	t_tuple	*reflect_v;
-	double	factor;
+// t_tuple	*ft_compute_spec(t_world *world, t_intersection *intersection)
+// {
+// 	t_tuple	*light_object_normal;
+// 	t_tuple	*camera_object_normal;
+// 	t_tuple	*reflect_v;
+// 	double	factor;
 
-	light_object_normal = ft_points_subtraction_normal(
-			intersection->coordinates, world->lights->origin);
-	reflect_v = ft_reflect(light_object_normal,
-			intersection->object->normal);
-	camera_object_normal = ft_points_subtraction_normal(
-			world->camera->origin, intersection->coordinates);
-	factor = ft_dot_product(camera_object_normal, reflect_v);
-	if (factor <= 0)
-		return (ft_color_creator(0, 0, 0));
-	factor = pow(factor, 32);
-	factor *= world->lights->ratio;
-	free(light_object_normal);
-	free(camera_object_normal);
-	free(reflect_v);
-	return (ft_vector_by_scalar_multiplication(world->lights->color, factor));
-}
+// 	light_object_normal = ft_points_subtraction_normal(
+// 			intersection->coordinates, world->lights->origin);
+// 	reflect_v = ft_reflect(light_object_normal,
+// 			intersection->object->normal);
+// 	camera_object_normal = ft_points_subtraction_normal(
+// 			world->camera->origin, intersection->coordinates);
+// 	factor = ft_dot_product(camera_object_normal, reflect_v);
+// 	if (factor <= 0)
+// 		return (ft_color_creator(0, 0, 0));
+// 	factor = pow(factor, 32);
+// 	factor *= world->lights->ratio;
+// 	free(light_object_normal);
+// 	free(camera_object_normal);
+// 	free(reflect_v);
+// 	return (ft_vector_by_scalar_multiplication(world->lights->color, factor));
+// }
 
 t_tuple	*ft_compute_diff(t_world *world, t_intersection *intersection)
 {
