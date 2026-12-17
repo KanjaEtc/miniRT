@@ -82,7 +82,6 @@ typedef struct s_sphere
 	t_tuple			*center;
 	t_tuple			*color;
 	double			diameter;
-	t_intersection_list	**t_list;
 	struct s_sphere	*next;
 }	t_sphere;
 
